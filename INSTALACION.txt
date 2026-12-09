@@ -1,0 +1,220 @@
+CURSO "STATSMODELS — REGRESIÓN Y FORECASTING CON PYTHON"
+Cómo preparar el entorno para abrir los notebooks
+=========================================================
+
+Archivos del curso:
+  - nb1_regresion_patsy.ipynb
+  - nb2_series_arima.ipynb
+  - nb3_sarimax_taller.ipynb
+  - requirements.txt   (lista de librerías necesarias)
+
+Los datos vienen incluidos en la librería statsmodels: no hay que descargar nada más.
+
+Primero descarga el material (PASO 0). Después elige UNA de las tres opciones para
+abrir los notebooks. La opción 1 (VS Code) es la recomendada.
+
+
+=====================================================================
+PASO 0 — Obtener el material: fork + clone (una sola vez)
+=====================================================================
+
+El material está en el repositorio público:
+    https://github.com/Belerofontech/formacion__series_temporales
+
+Necesitas:
+  - Una cuenta de GitHub (gratuita): https://github.com/signup
+  - Git instalado: https://git-scm.com/download/win  (todas las opciones por defecto).
+    Para comprobarlo, abre PowerShell y escribe:   git --version
+    Debe responder algo como "git version 2.47.1.windows.1".
+    Si acabas de instalar Git con VS Code abierto, cierra VS Code y vuelve a abrirlo.
+
+
+0.1. Hacer el fork (en el navegador)
+------------------------------------
+Un fork es tu propia copia del repositorio en tu cuenta de GitHub: puedes guardar en
+ella tus cambios sin tocar el original.
+
+  1. Abre https://github.com/Belerofontech/formacion__series_temporales
+     (con tu sesión de GitHub iniciada).
+  2. Arriba a la derecha: "Fork" > "Create fork".
+  3. Se crea  https://github.com/TU_USUARIO/formacion__series_temporales
+     (TU_USUARIO = tu nombre de usuario de GitHub). Esa es la dirección que usarás.
+
+
+0.2. Descargar tu fork al ordenador (clone)
+-------------------------------------------
+Abre PowerShell (o el terminal de VS Code: Terminal > New Terminal) y escribe,
+una línea cada vez:
+
+    mkdir C:\cursos
+    cd C:\cursos
+    git clone https://github.com/TU_USUARIO/formacion__series_temporales.git
+
+(Si C:\cursos ya existe, la primera línea da un error: se puede ignorar.)
+
+El material queda en la carpeta:
+    C:\cursos\formacion__series_temporales
+
+  ¡OJO! git clone crea la carpeta DENTRO de la carpeta en la que estás. Si te saltas
+  el "cd C:\cursos", el material acaba en C:\Users\TU_NOMBRE\formacion__series_temporales.
+
+Alternativa desde VS Code: Ctrl+Mayús+P > "Git: Clone" > pega la dirección
+https://github.com/TU_USUARIO/formacion__series_temporales.git > Intro > elige C:\cursos.
+
+
+0.3. Recibir las novedades del curso
+------------------------------------
+Cuando el formador añada o corrija material:
+  1. En la página de TU fork en GitHub: "Sync fork" > "Update branch".
+  2. En VS Code: icono de Source Control (barra izquierda) > "..." > Pull
+     (o en el terminal, dentro de la carpeta del curso:  git pull ).
+
+  REGLA IMPORTANTE: no trabajes sobre los notebooks originales. Antes de escribir en uno,
+  haz una copia (clic derecho > Copy / Paste) y renómbrala, por ejemplo:
+      nb1_regresion_patsy.ipynb  >  nb1_regresion_patsy_mio.ipynb
+  Así las actualizaciones del formador nunca chocan con tus cambios.
+
+Opcional — guardar tu trabajo en tu fork (sirve de copia de seguridad):
+  VS Code > Source Control > escribe un mensaje > "Commit" > "Sync Changes".
+
+
+Si no puedes instalar Git o la red de la empresa bloquea GitHub
+--------------------------------------------------------------
+En la página del repositorio: botón verde "Code" > "Download ZIP". Descomprime el ZIP
+en C:\cursos y sigue con la opción elegida. (Así no tendrás "Sync fork": para recibir
+novedades tendrás que volver a descargar el ZIP.)
+
+
+=====================================================================
+OPCIÓN 1 — VS Code en Windows (recomendada)
+=====================================================================
+
+Necesitas tener instalados:
+  - Python 3.10 o superior (https://www.python.org/downloads/).
+    Al instalarlo, marca la casilla "Add python.exe to PATH".
+  - Visual Studio Code (https://code.visualstudio.com/).
+
+
+PASO 1. Instalar las extensiones de Python y Jupyter en VS Code
+---------------------------------------------------------------
+Abre VS Code > icono de Extensiones en la barra izquierda (o Ctrl+Mayús+X):
+  - busca "Python"  (de Microsoft) > Install
+  - busca "Jupyter" (de Microsoft) > Install
+
+Sin estas dos extensiones VS Code no puede ejecutar notebooks.
+(Si al abrir un .ipynb VS Code ofrece "Install/Enable suggested extensions", acepta:
+ instala estas mismas dos.)
+
+
+PASO 2. Abrir la carpeta del curso
+----------------------------------
+VS Code > File > Open Folder...  (Archivo > Abrir carpeta...) > elige la carpeta del curso:
+    C:\cursos\formacion__series_temporales
+(o desde PowerShell:   code C:\cursos\formacion__series_temporales )
+
+Abre un terminal dentro de VS Code: Terminal > New Terminal (o Ctrl+ñ).
+El terminal se abre ya situado en la carpeta del curso.
+
+
+PASO 3. Crear el entorno e instalar las librerías
+-------------------------------------------------
+Escribe en el terminal estas dos líneas (una cada vez, pulsando Intro):
+
+    python -m venv C:\venvs\curso
+    C:\venvs\curso\Scripts\python -m pip install -r requirements.txt
+
+La segunda tarda unos minutos. Termina bien si al final no aparece ninguna línea "ERROR".
+(Un aviso "[notice] A new release of pip is available" es normal: se puede ignorar.)
+
+¿Por qué en C:\venvs\curso y no dentro de la carpeta del curso?
+  - Windows no admite rutas de más de 260 caracteres. Si la carpeta del curso está en
+    el Escritorio o en OneDrive, la ruta ya es larga y la instalación falla al final con
+    "Could not install packages due to an OSError ... Long Path support".
+  - Además, OneDrive intentaría sincronizar los miles de archivos del entorno.
+
+
+PASO 4. Indicar a VS Code dónde está el entorno (solo la primera vez)
+---------------------------------------------------------------------
+VS Code no encuentra solo el entorno en C:\venvs, hay que indicárselo una vez:
+
+  Ctrl+Mayús+P > escribe "Python: Select Interpreter" > "Enter interpreter path..."
+  > pega:   C:\venvs\curso\Scripts\python.exe   > Intro
+
+
+PASO 5. Abrir el notebook y elegir el kernel
+--------------------------------------------
+Abre nb1_regresion_patsy.ipynb. Arriba a la derecha: "Select Kernel" >
+"Python Environments" > elige  curso  (C:\venvs\curso\Scripts\python.exe).
+
+  ¡OJO! No elijas "Python 3.x (global)": ese es el Python general del ordenador y
+  no tiene las librerías instaladas.
+
+Arriba a la derecha debe aparecer "curso". En los otros notebooks se elige igual.
+
+
+PASO 6. Comprobar
+-----------------
+Ejecuta la primera celda de código (Mayús + Intro). Debe mostrar algo como
+"statsmodels: 0.14.x". Si es así, el entorno está listo.
+
+
+Problemas frecuentes
+--------------------
+* "python no se reconoce como nombre de un cmdlet..."
+    Python no está instalado o no se añadió al PATH. Reinstálalo marcando
+    "Add python.exe to PATH", o prueba a usar "py" en lugar de "python" en el paso 3.
+
+* El error de "Long Path support" del paso 3
+    Borra la carpeta del entorno a medio crear y repite el paso 3 con la ruta C:\venvs\curso.
+
+* En "Select Kernel" solo aparecen "Install/Enable suggested extensions" y "Browse marketplace"
+    Faltan las extensiones: vuelve al paso 1.
+
+* En "Python Environments" no aparece "curso"
+    Haz el paso 4 y vuelve a mirar.
+
+* No se pueden instalar extensiones (ordenador de empresa con el Marketplace bloqueado)
+    Usa la opción 2 (Google Colab).
+
+* "git no se reconoce como nombre de un cmdlet..." o VS Code no muestra "Git: Clone"
+    Git no está instalado, o VS Code estaba abierto al instalarlo: instálalo (paso 0),
+    cierra VS Code por completo y vuelve a abrirlo.
+
+* git clone falla con un error de certificado o de proxy (red de empresa)
+    Usa la descarga en ZIP del paso 0.
+
+* No hace falta "activar" el entorno para trabajar en VS Code. Si aun así quieres usarlo
+  desde el terminal, en PowerShell es:
+      C:\venvs\curso\Scripts\Activate.ps1
+  (debe aparecer "(curso)" al principio de la línea). Si sale "running scripts is disabled
+  on this system", ejecuta antes:
+      Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+
+En macOS / Linux los pasos son los mismos, cambiando el paso 3 y el paso 4:
+    python3 -m venv ~/venvs/curso
+    ~/venvs/curso/bin/python -m pip install -r requirements.txt
+  y como ruta del intérprete:  ~/venvs/curso/bin/python
+
+
+=====================================================================
+OPCIÓN 2 — Google Colab (sin instalar nada)
+=====================================================================
+1. Entra en https://colab.research.google.com con una cuenta de Google.
+2. Archivo > Subir cuaderno > elige el .ipynb (de la carpeta del paso 0).
+3. Ejecuta las celdas en orden (Mayús + Intro).
+   Colab ya trae statsmodels, pandas, numpy, matplotlib y seaborn instalados.
+
+
+=====================================================================
+OPCIÓN 3 — Anaconda
+=====================================================================
+1. Descarga e instala Anaconda: https://www.anaconda.com/download
+   (ya incluye Python, Jupyter, statsmodels, pandas, numpy, matplotlib y seaborn).
+2. Abre "Anaconda Navigator" > "Jupyter Notebook" (o "JupyterLab").
+3. Navega hasta la carpeta del curso (C:\cursos\formacion__series_temporales) y abre el .ipynb.
+
+
+---------------------------------------------------------------------
+Nota: con versiones distintas de las librerías, algún resultado puede variar en los
+últimos decimales. Es normal.

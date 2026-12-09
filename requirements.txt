@@ -1,0 +1,8 @@
+# Librerías necesarias para los notebooks del curso (nb1, nb2, nb3)
+# Instalación:  pip install -r requirements.txt
+statsmodels>=0.14
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+seaborn>=0.12
+jupyter
