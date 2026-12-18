@@ -20,7 +20,7 @@ PASO 0 — Obtener el material: fork + clone (una sola vez)
 =====================================================================
 
 El material está en el repositorio público:
-    https://github.com/Belerofontech/formacion__series_temporales
+    https://github.com/Belerofontech/formacion__seriestemporales
 
 Necesitas:
   - Una cuenta de GitHub (gratuita): https://github.com/signup
@@ -35,10 +35,10 @@ Necesitas:
 Un fork es tu propia copia del repositorio en tu cuenta de GitHub: puedes guardar en
 ella tus cambios sin tocar el original.
 
-  1. Abre https://github.com/Belerofontech/formacion__series_temporales
+  1. Abre https://github.com/Belerofontech/formacion__seriestemporales
      (con tu sesión de GitHub iniciada).
   2. Arriba a la derecha: "Fork" > "Create fork".
-  3. Se crea  https://github.com/TU_USUARIO/formacion__series_temporales
+  3. Se crea  https://github.com/TU_USUARIO/formacion__seriestemporales
      (TU_USUARIO = tu nombre de usuario de GitHub). Esa es la dirección que usarás.
 
 
@@ -49,18 +49,18 @@ una línea cada vez:
 
     mkdir C:\cursos
     cd C:\cursos
-    git clone https://github.com/TU_USUARIO/formacion__series_temporales.git
+    git clone https://github.com/TU_USUARIO/formacion__seriestemporales.git
 
 (Si C:\cursos ya existe, la primera línea da un error: se puede ignorar.)
 
 El material queda en la carpeta:
-    C:\cursos\formacion__series_temporales
+    C:\cursos\formacion__seriestemporales
 
   ¡OJO! git clone crea la carpeta DENTRO de la carpeta en la que estás. Si te saltas
-  el "cd C:\cursos", el material acaba en C:\Users\TU_NOMBRE\formacion__series_temporales.
+  el "cd C:\cursos", el material acaba en C:\Users\TU_NOMBRE\formacion__seriestemporales.
 
 Alternativa desde VS Code: Ctrl+Mayús+P > "Git: Clone" > pega la dirección
-https://github.com/TU_USUARIO/formacion__series_temporales.git > Intro > elige C:\cursos.
+https://github.com/TU_USUARIO/formacion__seriestemporales.git > Intro > elige C:\cursos.
 
 
 0.3. Recibir las novedades del curso
@@ -110,8 +110,8 @@ Sin estas dos extensiones VS Code no puede ejecutar notebooks.
 PASO 2. Abrir la carpeta del curso
 ----------------------------------
 VS Code > File > Open Folder...  (Archivo > Abrir carpeta...) > elige la carpeta del curso:
-    C:\cursos\formacion__series_temporales
-(o desde PowerShell:   code C:\cursos\formacion__series_temporales )
+    C:\cursos\formacion__seriestemporales
+(o desde PowerShell:   code C:\cursos\formacion__seriestemporales )
 
 Abre un terminal dentro de VS Code: Terminal > New Terminal (o Ctrl+ñ).
 El terminal se abre ya situado en la carpeta del curso.
@@ -213,7 +213,7 @@ OPCIÓN 3 — Anaconda
 1. Descarga e instala Anaconda: https://www.anaconda.com/download
    (ya incluye Python, Jupyter, statsmodels, pandas, numpy, matplotlib y seaborn).
 2. Abre "Anaconda Navigator" > "Jupyter Notebook" (o "JupyterLab").
-3. Navega hasta la carpeta del curso (C:\cursos\formacion__series_temporales) y abre el .ipynb.
+3. Navega hasta la carpeta del curso (C:\cursos\formacion__seriestemporales) y abre el .ipynb.
 
 
 ---------------------------------------------------------------------
